@@ -10,7 +10,7 @@
 
 It is a thin plugin on purpose. `cruise` owns only the loop. The model, the harness, and your project's own instructions do the rest.
 
-> Status: early scaffold. This README describes the design. There is nothing to run yet.
+> Status: MVP. One skill, `/cruise:run`, works through tickets one at a time.
 
 ## Why another factory
 
@@ -55,6 +55,14 @@ Cruise control: you choose the destination, the machine holds the course, and yo
 ```text
 /plugin marketplace add alexander-danilenko/cruise-claude-code-plugin
 /plugin install cruise@cruise
+```
+
+## Usage
+
+```text
+/cruise:run                 # all ready tickets, one after another
+/cruise:run PROJ-123        # one ticket
+/cruise:run only bugs       # a filter in plain words
 ```
 
 ## Recommended plugins
