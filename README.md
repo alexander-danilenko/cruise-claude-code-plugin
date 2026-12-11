@@ -10,7 +10,7 @@
 
 It is a thin plugin on purpose. `cruise` owns only the loop. The model, the harness, and your project's own instructions do the rest.
 
-> Status: MVP. One skill, `/cruise:run`, works through tickets one at a time.
+> Status: MVP. `/cruise:run` works through tickets one at a time. `/cruise:init` is an optional setup.
 
 ## Why another factory
 
@@ -64,6 +64,14 @@ Cruise control: you choose the destination, the machine holds the course, and yo
 /cruise:run PROJ-123        # one ticket
 /cruise:run only bugs       # a filter in plain words
 ```
+
+Optional, before the first run in a project:
+
+```text
+/cruise:init
+```
+
+It shows what the factory already knows about your project, asks only about what it cannot find, and writes the answers into your `CLAUDE.md`. It ends with the list of tickets a run would take. `/cruise:run` works without it.
 
 ## Recommended plugins
 

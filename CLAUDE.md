@@ -10,7 +10,7 @@ These govern every change to the plugin. When a change conflicts with one of the
 - **Official dependencies only.** Build only on official Anthropic plugins, bundled skills, and native Claude Code features. Third-party plugins, MCP servers, and runtime packages add install steps and break on their own schedule.
 - **Minimalism.** Make the smallest change that does the job: fewer instructions, fewer files, fewer options. Every line in a skill costs context in every run, so if the model already does the right thing without a line, delete it.
 - **Git-flow agnostic.** Follow the branching model, branch naming, commit format, and merge strategy the project already uses, as stated in its CLAUDE.md or visible in its history. The plugin has no flow of its own.
-- **Ticket-system agnostic.** Work with any tracker, from Jira and GitHub Projects to a folder of Markdown files the user edits by hand. Use only the concepts in Ticket vocabulary and let the model map them to the project's tracker.
+- **Ticket-system agnostic.** Work with any tracker, from Jira and GitHub Projects to a folder of Markdown files the user edits by hand. Use only the concepts in GLOSSARY.md and let the model map them to the project's tracker.
 - **Orchestrator, not dictator.** The plugin controls the execution loop, not the project. Skills work with whatever the project already has: infer project-specific details from the harness and the project's instructions, or leave them to the model. If a skill needs to say "the ticket must have X", the design is wrong.
 - **Instructions over configuration.** The user's harness and project instructions, stated or inferred, decide behavior, so a plugin option is rarely the answer. If the project says to merge PRs automatically, the factory merges them. The plugin's own defaults apply only where the project is silent.
 - **Trust the model.** Treat Claude as a brilliant new colleague: capable, but without this project's context. Give it the goal, the context, and the reason behind each constraint, then let it choose the steps. Write only what the current model would get wrong without the text, and drop workarounds for older models and harness versions.
@@ -18,14 +18,11 @@ These govern every change to the plugin. When a change conflicts with one of the
 - **Token efficiency.** Collect all needed context once, then run subagents as forks from that point. The forks share the cached input prefix instead of each loading the context again.
 - **Limit friendly.** An unattended run keeps all data and progress when the 5-hour or 7-day limit is reached. Keep state outside the session (see The tracker is the log), so Claude's auto-continue after the limit reset resumes the work instead of restarting it.
 
-## Ticket vocabulary
+## Vocabulary
 
-Skills talk about tickets only in these terms, because a tracker name, field, status value, or label from one project is wrong in the next.
+Use the terms in the glossary, each with its one meaning.
 
-- **Ticket** - a unit of work. **Sub-ticket** - a ticket that is part of a bigger one.
-- **Status** - where a ticket is in its lifecycle. Read the project's own statuses instead of assuming names like "To Do" or "Done".
-- **Reference** - a link from a ticket to anything else (spec, PR, commit, another ticket).
-- **Dependency** - a ticket that must be finished before another can start. **Blocker** - anything that stops a ticket now.
+@GLOSSARY.md
 
 ## Design
 
@@ -47,7 +44,7 @@ Write the text that you add or change in a skill, workflow, or agent prompt in A
 - Put a condition before its command: "If X, do Y."
 - Use one word for one concept in a skill. Do not change between synonyms, such as check, verify and validate.
 - Do not use semicolons, contractions, idioms, `e.g.`, `i.e.` or `etc.`
-- You can use a common technical term that has one meaning, such as API, commit, PR, JSON or webhook. For tickets, use the terms in Ticket vocabulary.
+- You can use a common technical term that has one meaning, such as API, commit, PR, JSON or webhook. For tickets, reviews, and the factory, use the terms in GLOSSARY.md.
 - Keep code, identifiers, commands, paths, field names, and quoted text as they are, with their modals. Each one counts as one word.
 
 ## Target model

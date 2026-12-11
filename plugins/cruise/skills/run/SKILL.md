@@ -17,6 +17,7 @@ If the user gave no scope, work on all ready tickets. If the scope names tickets
 - If the project's instructions and this skill disagree, obey the project's instructions. The project owns these decisions.
 - Keep the state of the run in the tracker. A usage limit or a crash can end the session, and the tracker stays.
 - Before each phase, look for existing work for the ticket: a branch, a worktree, a commit, a PR, a tracker comment. Continue from it. Do not create it again.
+- Record each decision on the ticket with its reason. A decision is a choice that you made alone between valid options. The human who reviews the work must see why.
 - Do not ask the user a question during the run, because nobody is there to answer. If a ticket needs a human answer, block the ticket.
 - When a phase is done, go to the next phase. Extra tests, docs, and refactors grow the diff that the human reviews. Put ideas for extras in the final report.
 
@@ -52,13 +53,18 @@ Done: the change satisfies the ticket, the project's checks pass, and the work i
 Review is a required part of this skill. Do one round.
 
 1. Load the diff and the context it needs one time.
-2. Fork one reviewer for each lens that fits the diff, such as correctness, security, and project rules. The forks share the cached context. A small diff can need only one lens.
-3. Tell each reviewer to report each finding with file:line, a concrete failure scenario, and a severity. Zero findings is a valid result.
+2. Fork one reviewer for each lens. Always use the security lens. Select the other lenses that fit the diff, such as correctness and project rules. The forks share the cached context.
+3. Tell each reviewer to report each finding with file:line, a concrete failure scenario, and a severity. Zero findings is a valid result. Use this severity scale:
+   - P0: data loss, a security hole, or a broken main flow.
+   - P1: wrong behavior in a common case.
+   - P2: wrong behavior in a rare case.
+   - P3: no change in behavior, such as naming or style.
 4. If there are no findings, go to Deliver.
 5. Start one new subagent that is not a fork. Tell it to try to disprove each finding. A new subagent does not share the reviewers' assumptions.
 6. Fix the findings that the new subagent did not disprove. Run the project's checks again. Commit the fixes.
+7. If you cannot fix a confirmed finding, record it on the ticket with its severity.
 
-Done: each confirmed finding is fixed and the project's checks pass.
+Done: each confirmed finding is fixed or recorded on the ticket, and the project's checks pass.
 
 ### Deliver
 
@@ -72,4 +78,4 @@ Write the question or the blocker on the ticket. Mark the ticket as blocked with
 
 ## Final report
 
-List each delivered ticket with a reference to its delivered work. List each blocked ticket with its question or blocker. List each ticket in scope that you did not select, with the reason. List the ideas for extras.
+Write a report that a human can read in two minutes. Start with the confirmed findings that you did not fix. Put the highest severity first. Then list each delivered ticket with a reference to its delivered work. List each blocked ticket with its question or blocker. List each ticket in scope that you did not select, with the reason. List the ideas for extras.
