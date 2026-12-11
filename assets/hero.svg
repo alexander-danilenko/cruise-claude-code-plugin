@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" width="800" height="352" role="img" aria-labelledby="t d" xml:space="preserve">
+<title id="t">cruise</title>
+<desc id="d">A Claude Code terminal: /cruise is typed in the prompt box, then ticket #42 goes through plan, build, review, and deliver to a draft PR, and ticket #43 starts. An ASCII ship sails on the right.</desc>
+<style>
+/* Own dark card: same contrast on light and dark page themes. */
+text{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:15px;fill:#e2e8f0}
+.fg{fill:#e2e8f0}.dim{fill:#94a3b8}.ok{fill:#4ade80}.acc{fill:#67e8f9;font-weight:700}.tk{fill:#fcd34d;font-weight:700}.pr{fill:#f0abfc}
+.bar{fill:#94a3b8;font-size:13px;text-anchor:middle}
+.box{fill:#0b1220;stroke:#64748b;stroke-width:1.5}
+.typed{fill:#e2e8f0;animation:sent 16s infinite}
+.cover{fill:#0b1220;animation:type 16s infinite}
+.cur{fill:#e2e8f0;animation:curmove 16s infinite,blink 1s steps(1) infinite}
+.ship text{font-size:14px;fill:#cbd5e1}
+.waves text{font-size:14px;fill:#38bdf8}
+.ship{transform-box:fill-box;transform-origin:50% 100%;animation:bob 3s ease-in-out infinite}
+.waves{animation:drift 1.2s linear infinite}
+@keyframes blink{50%{fill-opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes drift{to{transform:translateX(-8.43px)}}
+@keyframes l0{0%,11.15%{opacity:0}11.25%,96%{opacity:1}100%{opacity:0}}.l0{animation:l0 16s infinite}@keyframes l1{0%,16.15%{opacity:0}16.25%,96%{opacity:1}100%{opacity:0}}.l1{animation:l1 16s infinite}@keyframes l2{0%,21.15%{opacity:0}21.25%,96%{opacity:1}100%{opacity:0}}.l2{animation:l2 16s infinite}@keyframes l3{0%,27.40%{opacity:0}27.50%,96%{opacity:1}100%{opacity:0}}.l3{animation:l3 16s infinite}@keyframes l4{0%,34.90%{opacity:0}35.00%,96%{opacity:1}100%{opacity:0}}.l4{animation:l4 16s infinite}@keyframes l5{0%,43.65%{opacity:0}43.75%,96%{opacity:1}100%{opacity:0}}.l5{animation:l5 16s infinite}@keyframes l6{0%,52.40%{opacity:0}52.50%,96%{opacity:1}100%{opacity:0}}.l6{animation:l6 16s infinite}@keyframes l7{0%,59.90%{opacity:0}60.00%,96%{opacity:1}100%{opacity:0}}.l7{animation:l7 16s infinite}@keyframes l8{0%,64.90%{opacity:0}65.00%,96%{opacity:1}100%{opacity:0}}.l8{animation:l8 16s infinite}@keyframes type{0%,1.88%{transform:translateX(0);animation-timing-function:steps(7,end)}8.12%,99.8%{transform:translateX(63.2px)}100%{transform:translateX(0)}}@keyframes sent{0%,11.15%{opacity:1}11.25%,100%{opacity:0}}@keyframes curmove{0%,1.88%{transform:translateX(0);animation-timing-function:steps(7,end)}8.12%,11.15%{transform:translateX(63.2px)}11.25%,100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.typed,.cover{display:none}}
+</style>
+<defs><clipPath id="card"><rect width="800" height="352" rx="12"/></clipPath><clipPath id="sea"><rect x="520" y="0" width="260" height="352"/></clipPath></defs>
+<g clip-path="url(#card)">
+<rect width="800" height="352" fill="#0b1220"/>
+<rect width="800" height="36" fill="#1e293b"/>
+<circle cx="22" cy="18" r="6" fill="#f87171"/><circle cx="42" cy="18" r="6" fill="#fbbf24"/><circle cx="62" cy="18" r="6" fill="#4ade80"/>
+<text x="400.0" y="23" class="bar">claude — cruise</text>
+<text x="28" y="66" class="dim"># set the destination. claude code does the driving.</text><text x="28" y="96" class="l0"><tspan class="dim">&gt; </tspan><tspan class="fg">/cruise</tspan></text><text x="28" y="120" class="l1"><tspan class="acc">● cruise</tspan><tspan class="dim"> · 2 tickets ready</tspan></text><text x="28" y="144" class="l2"><tspan class="tk">→ #42 </tspan><tspan class="fg"> Add CSV export</tspan><tspan class="dim">        taken</tspan></text><text x="28" y="168" class="l3"><tspan class="dim">  ├─ </tspan><tspan class="fg">plan    </tspan><tspan class="ok">✓ </tspan><tspan class="dim">3 steps</tspan></text><text x="28" y="192" class="l4"><tspan class="dim">  ├─ </tspan><tspan class="fg">build   </tspan><tspan class="ok">✓ </tspan><tspan class="dim">worktree · tests 128/128</tspan></text><text x="28" y="216" class="l5"><tspan class="dim">  ├─ </tspan><tspan class="fg">review  </tspan><tspan class="ok">✓ </tspan><tspan class="dim">4 lenses · 2 found · 2 fixed</tspan></text><text x="28" y="240" class="l6"><tspan class="dim">  └─ </tspan><tspan class="fg">deliver </tspan><tspan class="ok">✓ </tspan><tspan class="pr">draft PR #57</tspan></text><text x="28" y="264" class="l7"><tspan class="tk">→ #43 </tspan><tspan class="fg"> Fix timezone drift</tspan><tspan class="dim">    taken</tspan></text><text x="28" y="288" class="l8"><tspan class="dim">  ├─ </tspan><tspan class="fg">plan    </tspan><tspan class="dim">…</tspan></text><rect x="20" y="304" width="760" height="32" rx="6" class="box"/><text x="34" y="325"><tspan class="dim">&gt; </tspan><tspan class="typed">/cruise</tspan></text><rect x="52.1" y="309" width="63.2" height="22" class="cover"/><rect x="52.1" y="311" width="9" height="18" class="cur"/>
+<g class="ship"><text x="536" y="150">        |    |    |</text><text x="536" y="169">       )_)  )_)  )_)</text><text x="536" y="188">      )___))___))___)\</text><text x="536" y="207">     )____)____)_____)\\</text><text x="536" y="226">   _____|____|____|____\\\__</text><text x="536" y="245">   \                   /</text></g>
+<g clip-path="url(#sea)"><g class="waves"><text x="520" y="264">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</text><text x="524" y="283">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</text></g></g>
+</g>
+</svg>

@@ -1,3 +1,5 @@
+![cruise: a terminal run takes a ticket from ready to a draft PR](assets/hero.svg)
+
 # cruise
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
