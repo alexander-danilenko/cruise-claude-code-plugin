@@ -1,0 +1,14 @@
+{
+  "name": "cruise",
+  "owner": {
+    "name": "Alex Danilenko",
+    "email": "opensource@danilenko.in"
+  },
+  "plugins": [
+    {
+      "name": "cruise",
+      "source": "./plugins/cruise",
+      "description": "Lightweight software factory: works through ready tickets unattended, built only on official Claude Code plugins and harness features"
+    }
+  ]
+}

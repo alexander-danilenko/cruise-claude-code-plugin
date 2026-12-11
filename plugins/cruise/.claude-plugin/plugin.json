@@ -1,0 +1,12 @@
+{
+  "name": "cruise",
+  "version": "0.1.0",
+  "description": "Lightweight software factory: works through ready tickets unattended, built only on official Claude Code plugins and harness features",
+  "author": {
+    "name": "Alex Danilenko",
+    "email": "opensource@danilenko.in"
+  },
+  "repository": "https://github.com/alexander-danilenko/cruise-claude-code-plugin",
+  "license": "MIT",
+  "keywords": ["software-factory", "orchestration", "autonomy", "workflows", "pacing"]
+}
