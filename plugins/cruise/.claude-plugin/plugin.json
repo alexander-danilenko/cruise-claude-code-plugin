@@ -8,5 +8,5 @@
   },
   "repository": "https://github.com/alexander-danilenko/cruise-claude-code-plugin",
   "license": "MIT",
-  "keywords": ["software-factory", "orchestration", "autonomy", "workflows", "pacing"]
+  "keywords": ["software-factory", "orchestration", "autonomy", "workflows"]
 }

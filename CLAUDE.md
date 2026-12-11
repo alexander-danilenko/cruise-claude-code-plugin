@@ -1,6 +1,6 @@
 # cruise
 
-Claude Code plugin: a lightweight software factory that works through ready tickets unattended. It composes official Anthropic plugins, bundled skills, and native harness features. It owns only orchestration and pacing.
+Claude Code plugin: a lightweight software factory that works through ready tickets unattended. It composes official Anthropic plugins, bundled skills, and native harness features. It owns only orchestration.
 
 ## Principles
 
@@ -32,7 +32,6 @@ Skills talk about tickets only in these terms, because a tracker name, field, st
 - **Intent over names.** Describe each phase by intent ("review the diff and fix findings") and let the model pick the tool. Anthropic renames skills and commands (`/simplify` became `/code-review` in v2.1.147), so a name in a skill goes stale.
 - **The tracker is the log.** Factory state lives in the tracker, not in the session. Mark a ticket as taken by the factory before work starts, using whatever the tracker offers. Every phase is idempotent: if work for the ticket already exists (branch, commit, PR, partial result), continue it instead of recreating it. Recovery works after any crash, not only after a usage limit.
 - **Done means stop.** Give each phase a clear done condition, and when it is met, stop and report. Unasked extras (tests, docs, refactors, more review rounds) cost tokens and grow the diff the human reviews. The model can mention an extra in its report instead.
-- **Pacing is optional and coarse.** Burn rate = `used_percentage / elapsed share of the window`, checked for both `five_hour` and `seven_day` (from statusline `rate_limits`). When either exceeds the target, pause. Pause only between tickets, because a pause longer than the prompt cache TTL inside a ticket or between review lenses makes the next turn re-read everything at full price.
 - **Two human gates.** A ticket enters when the project considers it ready to start. Work leaves in the form the project uses for review. Everything between runs unattended. If the project's instructions remove a gate (for example, merge PRs automatically), follow them.
 - **Review economics.** Load the diff and its context once, fork one reviewer per lens (shared cached prefix, independent findings), then one fresh verifier tries to disprove each finding. Findings contract: file:line, concrete failure scenario, severity. Zero findings is a valid result.
 
