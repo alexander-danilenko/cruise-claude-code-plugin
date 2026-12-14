@@ -19,6 +19,7 @@ Skills use only these terms, each with one meaning. A tracker name, field, statu
 - **Blocked** - the ticket has a blocker and the factory stopped work on it.
 - **Delivered** - the work is in the form the project uses for review.
 - **Decision** - a choice that the factory made alone between two or more valid options.
+- **Decision log** - the place where the factory records each decision with its options, its reason, and its tradeoffs.
 
 ## Review
 

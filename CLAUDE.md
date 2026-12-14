@@ -46,6 +46,7 @@ Write the text that you add or change in a skill, workflow, or agent prompt in A
 - Do not use semicolons, contractions, idioms, `e.g.`, `i.e.` or `etc.`
 - You can use a common technical term that has one meaning, such as API, commit, PR, JSON or webhook. For tickets, reviews, and the factory, use the terms in GLOSSARY.md.
 - Keep code, identifiers, commands, paths, field names, and quoted text as they are, with their modals. Each one counts as one word.
+- Write a reference to a cruise skill as `/cruise:{skillname}`, with the slash and the plugin name.
 
 ## Target model
 

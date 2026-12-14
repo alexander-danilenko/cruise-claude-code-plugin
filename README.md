@@ -10,7 +10,7 @@
 
 It is a thin plugin on purpose. `cruise` owns only the loop. The model, the harness, and your project's own instructions do the rest.
 
-> Status: MVP. `/cruise:run` works through tickets one at a time. `/cruise:init` is an optional setup.
+> Status: MVP. `/cruise:run` works through tickets one at a time, and `/cruise:run-ticket` ships one. `/cruise:init` fills in what the factory cannot find.
 
 ## Why another factory
 
@@ -63,15 +63,19 @@ Cruise control: you choose the destination, the machine holds the course, and yo
 /cruise:run                 # all ready tickets, one after another
 /cruise:run PROJ-123        # one ticket
 /cruise:run only bugs       # a filter in plain words
+/cruise:run-ticket PROJ-123 # one ticket, no preflight checks
+/cruise:preflight           # what the factory knows, read-only
 ```
 
-Optional, before the first run in a project:
+Each ticket runs in its own fresh context, so a long run does not slow down or drift.
+
+`/cruise:run` starts with a preflight: it looks for the tracker, the ticket statuses, the git flow, and the delivery form in your instructions and history. If one is missing, the run stops before it touches a ticket and asks you to run:
 
 ```text
 /cruise:init
 ```
 
-It shows what the factory already knows about your project, asks only about what it cannot find, and writes the answers into your `CLAUDE.md`. It ends with the list of tickets a run would take. `/cruise:run` works without it.
+It shows what the factory already knows about your project, asks only about what it cannot find, and writes the answers into your `CLAUDE.md`. It ends with the list of tickets a run would take. `/cruise:run-ticket` skips the preflight: it uses safe defaults, such as a draft PR, and records each one as a decision in the PR description.
 
 ## Recommended plugins
 
