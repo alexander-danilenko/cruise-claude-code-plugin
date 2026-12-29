@@ -1,4 +1,4 @@
-![cruise: a terminal run takes a ticket from ready to a draft PR](assets/hero.svg)
+![cruise, a minimalistic software factory: a terminal run takes a ticket from ready to start to a draft PR](assets/hero.svg)
 
 # cruise
 
@@ -6,7 +6,7 @@
 
 **Set the destination. Claude Code does the driving.**
 
-`cruise` is a plugin for [Claude Code](https://code.claude.com). You mark tickets as ready. It does the work. You review the result.
+`cruise` is a **minimalistic software factory**: a plugin for [Claude Code](https://code.claude.com). You mark tickets as ready to start. It does the work. You review the result.
 
 > Status: MVP.
 
@@ -22,7 +22,7 @@
 
 **The fix:** `cruise` keeps it moving. You keep only two jobs:
 
-1. **Before:** decide which tickets are ready.
+1. **Before:** decide which tickets are ready to start.
 2. **After:** review the result.
 
 Your backlog moves while you sleep.
@@ -31,7 +31,7 @@ Your backlog moves while you sleep.
 
 | cruise IS | cruise IS NOT |
 |---|---|
-| ✅ **Is a loop over ready tickets.**<br>It takes them one after another, from the tracker to delivery. | ❌ **Is not a product manager.**<br>It does not decide what to build or which tickets are ready. |
+| ✅ **Is a loop over tickets that are ready to start.**<br>It takes them one after another, from the tracker to delivery. | ❌ **Is not a product manager.**<br>It does not decide what to build or which tickets are ready to start. |
 | ✅ **Is a guest in your project.**<br>It follows your branch names, commit format, and review form. | ❌ **Is not a new process.**<br>It brings no git flow, ticket template, or required fields. |
 | ✅ **Is a worker on your tracker.**<br>Jira, Linear, GitHub Projects, or a folder of Markdown files. | ❌ **Is not a tracker.**<br>Your tickets and their progress stay where they are now. |
 | ✅ **Is unattended between two gates.**<br>You approve what starts and review what comes out. | ❌ **Is not a replacement for your review.**<br>It merges PRs only if your instructions say so. |
@@ -43,7 +43,7 @@ Your backlog moves while you sleep.
 
 ```mermaid
 flowchart LR
-    ready["👤 You mark<br/>tickets as ready"] --> take["1. Take<br/>a ticket"]
+    ready["👤 You mark<br/>tickets as ready to start"] --> take["1. Take<br/>a ticket"]
     take --> plan["2. Plan<br/>the change"]
     plan --> implement["3. Write<br/>the code"]
     implement --> review["4. Review<br/>and fix"]
@@ -113,7 +113,7 @@ flowchart LR
 
 | Command | What it does |
 |---|---|
-| `/cruise:run` | Works through all ready tickets, one after another. |
+| `/cruise:run` | Works through all tickets that are ready to start, one after another. |
 | `/cruise:run PROJ-123` | Works on one ticket. |
 | `/cruise:run only bugs` | Works on the tickets that match a filter in plain words. |
 | `/cruise:run-ticket PROJ-123` | Ships one ticket without the preflight. It uses safe defaults, such as a draft PR, and records each one in the PR description. |

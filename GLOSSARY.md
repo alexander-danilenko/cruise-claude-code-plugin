@@ -14,7 +14,7 @@ Skills use only these terms, each with one meaning. A tracker name, field, statu
 
 - **Factory** - the plugin at work on tickets without a human. **Run** - one execution of the factory, from the first ticket to the final report.
 - **Phase** - one step of the work on a ticket: Take, Plan, Implement, Review, Deliver.
-- **Ready** - a human decided that work on the ticket can start.
+- **Ready to start** (short form: **ready**) - a human decided that work on the ticket can start.
 - **Taken** - the factory marked the ticket as its own.
 - **Blocked** - the ticket has a blocker and the factory stopped work on it.
 - **Delivered** - the work is in the form the project uses for review.
