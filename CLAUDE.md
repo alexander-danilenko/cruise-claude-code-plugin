@@ -68,3 +68,15 @@ These rules apply to this repository only, not to projects the plugin runs on.
 - Try locally: `claude --plugin-dir ./plugins/cruise`
 - Commits: Conventional Commits (`feat:`, `fix:`, `chore:`).
 - Code, comments, and docs in English.
+
+## Cruise
+
+These rules apply to this repository only, not to projects the plugin runs on.
+
+- Tickets are GitHub issues in the project https://github.com/users/alexander-danilenko/projects/4. A ticket is ready when its status is "Ready to start".
+- When you take a ticket, assign it to the user who runs the factory and set its status to "In Progress".
+- Start branches from `master`. Open PRs against `master`.
+- Deliver as a merged PR. Put `Closes #N` in the PR body. When the checks and the review are done, merge the PR with a merge commit. Do not wait for a human.
+- After the merge, make sure that the issue is closed and its status is "Done".
+- If a ticket needs a human, do not merge. Write the question in a comment on the issue, add the `blocked` label, set the status to "Human needed", and stop work on that ticket.
+- Fix each confirmed P0 or P1 finding yourself. If you cannot fix one without a human, the ticket needs a human.
