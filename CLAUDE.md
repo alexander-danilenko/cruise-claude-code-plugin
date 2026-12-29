@@ -20,7 +20,12 @@ These govern every change to the plugin. When a change conflicts with one of the
 
 ## Vocabulary
 
-Use the terms in the glossary, each with its one meaning.
+GLOSSARY.md is the one source for the terms of this project.
+
+- Before you name a concept, look for its term in the glossary. Use that term with its one meaning.
+- If a project term is not in the glossary, add it with a one-sentence definition in the same change.
+- If you rename or remove a term, update the glossary and each use of the term in the same change.
+- Do not add common technical terms, such as API or commit. The glossary loads in every session, so each line costs context.
 
 @GLOSSARY.md
 

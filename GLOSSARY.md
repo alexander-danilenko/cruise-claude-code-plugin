@@ -1,6 +1,6 @@
 # Glossary
 
-Skills use only these terms, each with one meaning. A tracker name, field, status value, or label from one project is wrong in the next. Add a term only when a skill uses it.
+Skills use only these terms, each with one meaning. A tracker name, field, status value, or label from one project is wrong in the next. Add a term only when this project uses it with its own meaning.
 
 ## Tickets
 
