@@ -6,53 +6,87 @@
 
 **Set the destination. Claude Code does the driving.**
 
-`cruise` is a software factory for [Claude Code](https://code.claude.com). You mark tickets as ready. It plans, builds, reviews, and delivers each one for your review. Nobody needs to watch it.
+`cruise` is a plugin for [Claude Code](https://code.claude.com). You mark tickets as ready. It does the work. You review the result.
 
 > Status: MVP.
 
-## 🏭 What is a software factory?
+## 💡 Why it exists
 
-A software factory turns tickets into code that is ready for review, with no human between the start and the end. A human does two jobs: decide what is ready, and review what comes out. The factory does all the work between.
+**The problem:** Claude Code can finish a full ticket, but you must keep it moving.
 
-It has three purposes:
+- You pick each ticket and explain it.
+- You ask for the plan, the checks, the review, and the PR.
+- You start again after a usage limit or a crash.
 
-- **Your backlog moves while you are away.** Tickets go to review while you sleep, sit in meetings, or work on the hard problem.
-- **Each ticket gets the full process.** Plan, checks, review, PR. No step is skipped on a busy day.
-- **Your time goes to decisions.** You decide what to build and whether the result is good. The factory does the typing between.
+**When you leave, the work stops.**
 
-## 🚀 Why cruise
+**The fix:** `cruise` keeps it moving. You keep only two jobs:
 
-**🧭 It works your way:**
+1. **Before:** decide which tickets are ready.
+2. **After:** review the result.
 
-- **Your rules, not ours.** Your tracker, branch names, commit format, and review form. `cruise` reads them from your `CLAUDE.md` and your git history. It brings no process of its own.
-- **Any tracker.** Jira, Linear, GitHub Projects, or a folder of Markdown files that you edit by hand.
-- **Only the gates you want.** By default you approve what starts and review what comes out. If your instructions say to merge PRs automatically, `cruise` merges them.
+Your backlog moves while you sleep.
 
-**🛡️ It earns your trust:**
+## 🧭 What cruise is and is not
 
-- **Every decision explained.** Each choice that the factory makes alone goes into the PR description, with the options and the reason.
-- **Reviews without false alarms.** Each finding has a file, a line, and a failure scenario. A separate verifier tries to disprove it before anything gets fixed.
-- **Small diffs.** Each phase stops when it is done. No unasked tests, docs, or refactors for you to review.
-- **Survives limits and crashes.** Progress lives in the tracker and the branch. After a usage limit or a crash, the run continues the ticket. It does not start again.
-
-**⚓ It lasts:**
-
-- **Thin on purpose.** `cruise` owns only the loop. Each new model needs fewer instructions, so a large prompt set gets worse with each release. `cruise` writes only what the current model gets wrong without it.
-- **Fresh context for each ticket.** Ticket 10 gets the same clean start as ticket 1, so a long run does not drift.
-- **Zero dependencies.** It runs on a clean Claude Code install, with native features and official Anthropic plugins only.
-- **A stable contract.** Skill names and arguments do not change without notice. A breaking change gets a major version and a migration note.
+| cruise IS | cruise IS NOT |
+|---|---|
+| ✅ **Is a loop over ready tickets.**<br>It takes them one after another, from the tracker to delivery. | ❌ **Is not a product manager.**<br>It does not decide what to build or which tickets are ready. |
+| ✅ **Is a guest in your project.**<br>It follows your branch names, commit format, and review form. | ❌ **Is not a new process.**<br>It brings no git flow, ticket template, or required fields. |
+| ✅ **Is a worker on your tracker.**<br>Jira, Linear, GitHub Projects, or a folder of Markdown files. | ❌ **Is not a tracker.**<br>Your tickets and their progress stay where they are now. |
+| ✅ **Is unattended between two gates.**<br>You approve what starts and review what comes out. | ❌ **Is not a replacement for your review.**<br>It merges PRs only if your instructions say so. |
+| ✅ **Is a thin layer on Claude Code.**<br>It uses native features and official Anthropic plugins only. | ❌ **Is not a framework.**<br>It adds no third-party packages, servers, or services. |
 
 ## ⚙️ How it works
 
-For each ready ticket, `cruise`:
+🟡 Yellow = you. 🔵 Blue = `cruise`.
 
-1. **Takes** the ticket and marks it as taken in your tracker.
-2. **Plans** the change, or goes straight to the work when the ticket is clear.
-3. **Implements** it in an isolated worktree until your project's checks pass.
-4. **Reviews** the diff from several points of view, removes the false findings, and fixes the real ones.
-5. **Delivers** it in the form that your project uses for review, then takes the next ticket.
+```mermaid
+flowchart LR
+    ready["👤 You mark<br/>tickets as ready"] --> take["1. Take<br/>a ticket"]
+    take --> plan["2. Plan<br/>the change"]
+    plan --> implement["3. Write<br/>the code"]
+    implement --> review["4. Review<br/>and fix"]
+    review --> deliver["5. Open<br/>a draft PR"]
+    deliver -- "next ticket" --> take
+    deliver -- "no tickets left" --> check["👤 You review<br/>the PRs"]
 
-🙋 If a ticket needs a human answer, `cruise` writes the question on the ticket, marks it as blocked, and goes to the next one.
+    classDef you fill:#fcd34d,stroke:#b45309,color:#1c1917
+    classDef cruise fill:#bae6fd,stroke:#0369a1,color:#0c4a6e
+    class ready,check you
+    class take,plan,implement,review,deliver cruise
+```
+
+- **Stuck on a ticket?** `cruise` writes the question or the problem on the ticket, marks it as blocked, and takes the next one.
+- **No draft PRs in your project?** `cruise` delivers in the form that your project uses.
+
+## 🔩 What is inside
+
+You type one command: `/cruise:run`. It starts the rest.
+
+```mermaid
+flowchart LR
+    you["👤 You"] -- "start" --> run["<b><code>/cruise:run</code></b><br/>loops over tickets"]
+
+    run -- "uses first" --> preflight["<b><code>/cruise:preflight</code></b><br/>finds project facts"]
+    run -- "uses for each ticket" --> one["<b><code>/cruise:run-ticket</code></b><br/>ships one ticket"]
+    one -- "starts" --> reviewers["Reviewers<br/>look for defects"]
+    reviewers -- "findings" --> verifier["Verifier<br/>filters false alarms"]
+
+    preflight -- "reads" --> rules[("CLAUDE.md<br/>your rules")]
+    run -- "picks tickets" --> tracker[("Your tracker")]
+    one -- "updates" --> tracker
+    one -- "pushes code" --> repo[("Your repository<br/>branch and PR")]
+
+    classDef you fill:#fcd34d,stroke:#b45309,color:#1c1917
+    classDef cruise fill:#bae6fd,stroke:#0369a1,color:#0c4a6e
+    classDef yours fill:#bbf7d0,stroke:#15803d,color:#052e16
+    class you you
+    class run,preflight,one,reviewers,verifier cruise
+    class rules,tracker,repo yours
+```
+
+🟢 Green = things you already have. `cruise` keeps its progress there, not in a database of its own.
 
 ## ⚡ Quick start
 
@@ -63,13 +97,13 @@ For each ready ticket, `cruise`:
    /plugin install cruise@cruise
    ```
 
-2. Set up the project one time. The factory shows what it knows, asks only about what it cannot find, and writes the answers into your `CLAUDE.md`:
+2. Set up the project, one time. Answer the questions. It saves the answers in your `CLAUDE.md`:
 
    ```text
    /cruise:init
    ```
 
-3. Start the factory:
+3. Start it, then walk away:
 
    ```text
    /cruise:run
@@ -86,11 +120,25 @@ For each ready ticket, `cruise`:
 | `/cruise:preflight` | Shows what the factory knows about your project. Changes nothing. |
 | `/cruise:init` | Finds the missing facts, asks you about them, and writes them into your `CLAUDE.md`. |
 
-`/cruise:run` starts with a preflight. It looks for your tracker, ticket statuses, git flow, and delivery form. If one is missing, the run stops before it touches a ticket and tells you to run `/cruise:init`.
+If `/cruise:run` does not know your project well enough, it stops before it touches a ticket. Then run `/cruise:init`.
 
-## 🧩 Recommended plugins
+## 🛡️ Why you can leave it alone
 
-`cruise` needs no other plugin. The plugins below are optional. When one is installed, the factory uses it. All of them come from the official marketplace:
+- **No hidden decisions.** Each choice it makes alone is written down with the reason. By default, look in the PR description.
+- **Fewer false alarms.** A separate verifier tries to disprove each review finding before `cruise` fixes it.
+- **No giant diffs.** You get no unasked tests, docs, or refactors.
+- **No lost work.** After a usage limit or a crash, the next run continues the ticket.
+- **No mixed-up tickets.** Each ticket gets its own context.
+- **No surprise changes.** A breaking change gets a major version and a migration note.
+
+## 🧩 Optional plugins
+
+**You can skip this section.** `cruise` needs no other plugin. If one of these is installed, `cruise` uses it.
+
+<details>
+<summary>Show the plugins</summary>
+
+All of them come from the official marketplace:
 
 ```text
 /plugin install <name>@claude-plugins-official
@@ -111,6 +159,8 @@ Useful for some projects:
 - [`feature-dev`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev) - exploration and architecture agents for the planning phase.
 - [`hookify`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify) - your own guardrails for unattended runs.
 - [`claude-md-management`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management) - turns what a run learned into `CLAUDE.md` updates.
+
+</details>
 
 ## 🛳️ The name
 
