@@ -60,6 +60,9 @@ flowchart LR
 - **Stuck on a ticket?** `cruise` writes the question or the problem on the ticket, marks it as blocked, and takes the next one.
 - **No PRs in your project? No ADRs?** `cruise` does not force a process on you. Describe how your project works in its `CLAUDE.md`, and `cruise` follows it.
 
+> [!TIP]
+> **🤖 Want a fully automated workflow?** You decide what "done" means for a ticket. By default, the last step is yours: you check the work and merge it. To remove that step, add an instruction to your `CLAUDE.md`, for example: "When the checks and the review pass, merge the PR and close the ticket."
+
 ## 🔩 What is inside
 
 You type one command: `/cruise:run`. It starts the rest.
