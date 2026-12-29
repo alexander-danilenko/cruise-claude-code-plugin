@@ -54,8 +54,8 @@ Review is a required part of this skill. Do one round.
 
 Get the report of each subagent in this phase from a file. This skill runs as a fork, and the reports of its subagents do not reach it. If you end your turn to wait, the caller gets an unfinished result.
 
-- Before you start a subagent, select a new file for its report, outside the repository. Tell the subagent to write its full report there in one step, also when it has zero findings.
-- Wait for the files with a foreground command that has a time limit of 10 minutes. Run it 3 times maximum. Do not end your turn before all reports are there.
+- Before you start a subagent, select a new file for its report in a private temporary directory, outside the repository. Tell the subagent to write its full report there in one step, also when it has zero findings.
+- Wait for the files with a foreground command that has a time limit of 10 minutes. Run it 3 times maximum for each group of subagents that you start, also after a restart. Do not end your turn before all reports are there.
 - A missing report does not mean zero findings. If a report is missing after the last wait, start that subagent one more time with a new file. If the second report is also missing, block the ticket.
 
 1. Load the diff and the context it needs one time.
