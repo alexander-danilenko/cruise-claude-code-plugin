@@ -52,6 +52,12 @@ Done: the change satisfies the ticket, the project's checks pass, and the work i
 
 Review is a required part of this skill. Do one round.
 
+Get the report of each subagent in this phase from a file. This skill runs as a fork, and the reports of its subagents do not reach it. If you end your turn to wait, the caller gets an unfinished result.
+
+- Before you start a subagent, select a new file for its report, outside the repository. Tell the subagent to write its full report there in one step, also when it has zero findings.
+- Wait for the files with a foreground command that has a time limit of 10 minutes. Run it 3 times maximum. Do not end your turn before all reports are there.
+- A missing report does not mean zero findings. If a report is missing after the last wait, start that subagent one more time with a new file. If the second report is also missing, block the ticket.
+
 1. Load the diff and the context it needs one time.
 2. Fork one reviewer for each lens. Always use the security lens. Select the other lenses that fit the diff, such as correctness and project rules. The forks share the cached context.
 3. For every ticket, start one new subagent for the acceptance lens. Do not fork it, because a fork shares your assumptions.
@@ -69,7 +75,7 @@ Review is a required part of this skill. Do one round.
    - P1: wrong behavior in a common case.
    - P2: wrong behavior in a rare case.
    - P3: no change in behavior, such as naming or style.
-5. If there are no findings, go to Deliver.
+5. When all reports are there, read them. If there are no findings, go to Deliver.
 6. Start one more new subagent that is not a fork. Tell it to try to disprove each finding. A new subagent does not share the reviewers' assumptions.
 7. Fix the findings that this subagent did not disprove. Run the project's checks again. Commit the fixes.
 8. If you cannot fix a confirmed finding, record it in the decision log with its severity.
