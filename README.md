@@ -58,7 +58,7 @@ flowchart LR
 ```
 
 - **Stuck on a ticket?** `cruise` writes the question or the problem on the ticket, marks it as blocked, and takes the next one.
-- **No draft PRs in your project?** `cruise` delivers in the form that your project uses.
+- **No PRs in your project? No ADRs?** `cruise` does not force a process on you. Describe how your project works in its `CLAUDE.md`, and `cruise` follows it.
 
 ## 🔩 What is inside
 
