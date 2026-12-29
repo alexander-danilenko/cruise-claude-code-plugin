@@ -30,7 +30,7 @@ Use the terms in the glossary, each with its one meaning.
 - **The tracker is the log.** Factory state lives in the tracker, not in the session. Mark a ticket as taken by the factory before work starts, using whatever the tracker offers. Every phase is idempotent: if work for the ticket already exists (branch, commit, PR, partial result), continue it instead of recreating it. Recovery works after any crash, not only after a usage limit.
 - **Done means stop.** Give each phase a clear done condition, and when it is met, stop and report. Unasked extras (tests, docs, refactors, more review rounds) cost tokens and grow the diff the human reviews. The model can mention an extra in its report instead.
 - **Two human gates.** A ticket enters when the project considers it ready to start. Work leaves in the form the project uses for review. Everything between runs unattended. If the project's instructions remove a gate (for example, merge PRs automatically), follow them.
-- **Review economics.** Load the diff and its context once, fork one reviewer per lens (shared cached prefix, independent findings), then one fresh verifier tries to disprove each finding. Findings contract: file:line, concrete failure scenario, severity. Zero findings is a valid result.
+- **Review economics.** Load the diff and its context once, fork one reviewer per lens (shared cached prefix, independent findings). The acceptance lens is the exception: it runs in a fresh subagent that does not see the author's reasons. Then one fresh verifier tries to disprove each finding. Findings contract: file:line, concrete failure scenario, severity. Zero findings is a valid result.
 
 ## Language
 
