@@ -45,7 +45,7 @@ Done: you know which change satisfies the ticket.
 
 ### Implement
 
-Work in an isolated git worktree on a branch for this ticket. If the ticket has a stash, restore it there and resolve the conflicts. Then delete the stash. If the ticket names a stash that is not on this computer, and no worktree has the work, do the work again from the ticket and the human answers.
+Work in an isolated git worktree on a branch for this ticket. If the ticket has a stash, restore it there and resolve the conflicts. Then delete the stash. If the ticket names a stash, and no stash or worktree on this computer has the work, start again. Use the ticket and the human answers.
 
 Make the smallest change that satisfies the ticket. Run the project's checks and fix the failures. A check must exercise the change. A syntax-only check does not count. Do not commit. If you cannot make the checks pass, block the ticket and record what fails.
 
@@ -64,7 +64,7 @@ Get the report of each subagent in this phase from a file. This skill runs as a 
 1. Stage all changes for the ticket, including new files. Load the staged diff and the context it needs one time.
 2. Fork one reviewer for each lens. Always use the security lens. Select the other lenses that fit the diff, such as correctness and project rules. The forks share the cached context.
 3. For every ticket, start one new subagent for the acceptance lens. Do not fork it, because a fork shares your assumptions.
-   - Give it only the ticket text, its linked specs, the questions on the ticket with their human answers, and the diff. It can read the code.
+   - Give it only the ticket text, its linked specs, the ticket's questions with human answers, and the diff. It can read the code.
    - Leave the decision log out of the diff. Leave the factory's decisions and recommendations out of the ticket text.
    - Tell it where the decision log is. Tell it not to read the log or commit messages, because they contain your reasons.
    - Tell it to use the ticket and the specs only as a description of the change.
@@ -96,7 +96,7 @@ Done: a human can find the delivered work from the ticket.
 
 The human is the stakeholder who makes the decision. Give them what they need to decide without a study of the code. Do these steps in this order, so that a crash between two steps loses no work:
 
-1. If the ticket has uncommitted changes, put them in a git stash. Include new files, and only the changes for this ticket. Start the stash message with the ticket reference and a colon, because the next run finds the stash by its message. Do not commit these changes.
+1. If the ticket has uncommitted changes, put them in a git stash. Include new files, and only the changes for this ticket. Start the stash message with the ticket reference and a colon. The next run finds the stash by its message. Do not commit these changes.
 2. Write the question or the blocker on the ticket.
    - For a question, give the options, the advantages and disadvantages of each option, the open tradeoffs, and a recommendation.
    - Add the decisions that are not on the ticket.
