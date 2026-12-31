@@ -92,6 +92,7 @@ A draft PR is only the default. Your `CLAUDE.md` is the boss. If it describes a 
 - **It confesses.** It records each decision with its reason. By default, the decisions are in the PR description.
 - **It doubts itself.** Reviewers look for defects. Then a separate verifier tries to disprove each finding.
 - **It does not show off.** You get no unasked tests, docs, or refactors.
+- **It asks before it guesses.** If a ticket needs your decision, you get the options, their pros and cons, and a recommendation on the ticket. The unfinished work waits in a `git stash` on the same computer and is never committed. Write your answer on the ticket and remove the blocked status. The next run continues from there.
 - **It survives a crash.** Progress stays in your tracker and your repository. After a crash or a usage limit, the next run continues the ticket.
 
 ## 🧩 Optional plugins
