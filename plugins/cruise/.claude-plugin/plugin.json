@@ -1,6 +1,6 @@
 {
   "name": "cruise",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Lightweight software factory: works through ready tickets unattended, built only on official Claude Code plugins and harness features",
   "author": {
     "name": "Alex Danilenko",
